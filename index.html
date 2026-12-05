@@ -9402,7 +9402,7 @@
                                     <use href="#li-layers" />
                                 </svg>
                             </div>
-                            <select id="preferredPlan" name="preferredPlan"
+                            <select id="preferredPlan" name="Package"
                                 class="w-full bg-white pl-10 pr-10 py-2.5 text-xs sm:text-sm font-mono focus:outline-none text-black appearance-none cursor-pointer relative z-10 rounded-2xl border-none min-h-[42px] font-bold">
                                 <option value="Consultation Call">General Enquiry / Discussion</option>
                                 <option value="Forge Restaurant Digital System">Forge Restaurant Digital System</option>
@@ -9440,7 +9440,7 @@
                                     <use href="#li-user" />
                                 </svg>
                             </div>
-                            <input type="text" id="name" name="name" required autocomplete="name"
+                            <input type="text" id="name" name="Name" required autocomplete="name"
                                 class="w-full bg-transparent pl-10 pr-4 py-3 text-xs sm:text-sm font-mono text-black focus:outline-none placeholder-black/60 min-h-[44px]"
                                 placeholder="Enter full name" />
                         </div>
@@ -9459,7 +9459,7 @@
                                     <use href="#li-mail" />
                                 </svg>
                             </div>
-                            <input type="email" id="email" name="email" required autocomplete="email"
+                            <input type="email" id="email" name="Email" required autocomplete="email"
                                 class="w-full bg-transparent pl-10 pr-4 py-3 text-xs sm:text-sm font-mono text-black focus:outline-none placeholder-black/60 min-h-[44px]"
                                 placeholder="Enter email address" />
                         </div>
@@ -9478,7 +9478,7 @@
                                     <use href="#li-phone" />
                                 </svg>
                             </div>
-                            <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel"
+                            <input type="tel" id="phone" name="Cell Number" required autocomplete="tel" inputmode="tel"
                                 class="w-full bg-transparent pl-10 pr-4 py-3 text-xs sm:text-sm font-mono text-black focus:outline-none placeholder-black/60 min-h-[44px]"
                                 placeholder="e.g. +91 9697430658" />
                         </div>
@@ -9497,7 +9497,7 @@
                                     <use href="#li-globe-2" />
                                 </svg>
                             </div>
-                            <select id="country" name="country" required autocomplete="country"
+                            <select id="country" name="Country" required autocomplete="country"
                                 class="w-full bg-white pl-10 pr-10 py-3 text-xs sm:text-sm font-mono focus:outline-none text-black appearance-none cursor-pointer relative z-10 rounded-2xl border-none min-h-[44px] font-bold">
                                 <option value="" disabled selected class="text-black">Select country or location...
                                 </option>
@@ -9529,12 +9529,15 @@
                             class="text-[10px] sm:text-xs font-extrabold text-black uppercase tracking-widest ml-1 mb-1.5 block font-mono">Message
                             / Quote</label>
                         <div class="relative rounded-2xl overflow-hidden bg-white border-2 border-black">
-                            <textarea id="message" name="message" rows="3"
+                            <textarea id="message" name="Message" rows="3"
                                 class="w-full bg-white px-3.5 py-2.5 text-xs sm:text-sm font-sans text-black focus:outline-none placeholder-black/50 resize-y min-h-[82px]"
                                 placeholder="Tell us about your project or what you need..."></textarea>
                         </div>
                     </div>
 
+                    <p id="formStatusSuccess"
+                        class="text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-xs font-mono hidden text-center font-bold">
+                    </p>
                     <p id="formStatusError" class="text-red-600 text-xs font-mono hidden text-center font-extrabold">
                     </p>
 
@@ -11242,13 +11245,9 @@
                                             stroke-linecap="round" stroke-linejoin="round"
                                             class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
                                             aria-hidden="true">
-                                            <use href="#li-check" />
-                                        </svg>
-                                        <span>Performance Optimisation</span>
-                                    </span>
-                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                        Lean assets and speed tuning for smooth browsing across connections.
-                                    </span>
+                                            <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                                Lean assets and speed tuning for smooth browsing across connections.
+                                            </span>
                                 </li>
                                 <li
                                     class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
@@ -12216,7 +12215,7 @@
             });
 
             window.openEnquiryModal = (preferredInterest) => {
-                ['nameErrorMsg', 'emailErrorMsg', 'phoneErrorMsg', 'countryErrorMsg', 'formStatusError'].forEach(id => {
+                ['nameErrorMsg', 'emailErrorMsg', 'phoneErrorMsg', 'countryErrorMsg', 'formStatusError', 'formStatusSuccess'].forEach(id => {
                     document.getElementById(id)?.classList.add('hidden');
                 });
                 const contextField = document.getElementById('preferredPlan');
@@ -12666,8 +12665,9 @@
                     const phoneErrorMsg = document.getElementById('phoneErrorMsg');
                     const countryErrorMsg = document.getElementById('countryErrorMsg');
                     const formStatusError = document.getElementById('formStatusError');
+                    const formStatusSuccess = document.getElementById('formStatusSuccess');
 
-                    [nameErrorMsg, emailErrorMsg, phoneErrorMsg, countryErrorMsg, formStatusError].forEach(el => {
+                    [nameErrorMsg, emailErrorMsg, phoneErrorMsg, countryErrorMsg, formStatusError, formStatusSuccess].forEach(el => {
                         if (el) el.classList.add('hidden');
                     });
 
@@ -12720,50 +12720,40 @@
                         return;
                     }
 
-                    const messageValue = (messageInput?.value || '').trim();
-
                     const btn = enquiryForm.querySelector('button[type="submit"]');
+                    if (btn?.disabled) return;
                     const originalText = btn ? btn.innerHTML : 'Request Callback &rarr;';
                     if (btn) {
-                        btn.innerHTML = '<span class="inline-flex items-center gap-2"><span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span> SENDING CONTACT...</span>';
+                        btn.innerHTML = '<span class="inline-flex items-center gap-2"><span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Sending...</span>';
                         btn.disabled = true;
                     }
 
                     const formData = new FormData(enquiryForm);
-                    const planValue = formData.get('preferredPlan') || 'Consultation Call';
+                    formData.delete('website_hp_check');
 
-                    const params = new URLSearchParams();
-                    params.append('preferredPlan', planValue);
-                    params.append('plan', planValue);
-                    params.append('name', nameValue);
-                    params.append('Name', nameValue);
-                    params.append('email', emailValue);
-                    params.append('Email', emailValue);
-                    params.append('phone', phoneValue);
-                    params.append('Phone', phoneValue);
-                    params.append('country', countryValue);
-                    params.append('Country', countryValue);
-                    params.append('message', messageValue);
-                    params.append('Message', messageValue);
-                    params.append('quote', messageValue);
-                    params.append('timestamp', new Date().toISOString());
-                    params.append('date', new Date().toLocaleString());
-
-                    const scriptBaseUrl = "https://script.google.com/macros/s/AKfycbxwBhLee-TPbPVqKA7G4Zk3nCl4z4QMo5EiFRBD3z4c3YA-YgOvFpS_Lp_KhhoQXxB1Nw/exec";
+                    const scriptBaseUrl = "https://script.google.com/macros/s/AKfycbyg_21HziTEjJZd-tysAIAWTt1zAkjZj8bpRo5MU742o9wwSxhkQ51c1BB41wWcI3ioug/exec";
 
                     try {
-                        await fetch(`${scriptBaseUrl}?${params.toString()}`, {
+                        const response = await fetch(scriptBaseUrl, {
                             method: "POST",
                             mode: "no-cors",
-                            cache: "no-cache",
-                            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                            body: params.toString()
+                            body: formData
                         });
 
+                        if (response && response.type !== 'opaque' && !response.ok) {
+                            throw new Error(`Submission failed (${response.status})`);
+                        }
+
+                        enquiryForm.reset();
+                        if (formStatusSuccess) {
+                            formStatusSuccess.textContent = '✓ Enquiry sent! We will contact you shortly.';
+                            formStatusSuccess.classList.remove('hidden');
+                        }
                         if (btn) btn.innerHTML = 'CONFIRMED ✓';
+
                         setTimeout(() => {
                             closeEnquiryModal();
-                            enquiryForm.reset();
+                            if (formStatusSuccess) formStatusSuccess.classList.add('hidden');
                             if (btn) {
                                 btn.innerHTML = originalText;
                                 btn.disabled = false;
@@ -12773,11 +12763,11 @@
 
                     } catch (error) {
                         if (formStatusError) {
-                            formStatusError.textContent = 'Transmission error. Please call +91-9697430658 directly.';
+                            formStatusError.textContent = 'Failed to send your request. Please check your connection or call +91-9697430658 directly.';
                             formStatusError.classList.remove('hidden');
                         }
                         if (btn) {
-                            btn.innerHTML = 'RETRY';
+                            btn.innerHTML = originalText;
                             btn.disabled = false;
                         }
                     }
